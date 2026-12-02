@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student Job Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#f4f6fb;--surface:#fff;--ink:#14213d;--muted:#5d6b85;--line:#dde3ee;--brand:#1f4fd8;--brand-ink:#fff;--soft:#e8eefc;--hero:#0f1c3f;--danger:#c0392b;--ok:#16a34a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--surface:#161e33;--ink:#e8edf8;--muted:#9aa7c4;--line:#27314d;--brand:#6c93ff;--brand-ink:#0e1424;--soft:#1f2b4d;--hero:#0a1022;--danger:#ff7b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1424;--surface:#161e33;--ink:#e8edf8;--muted:#9aa7c4;--line:#27314d;--brand:#6c93ff;--brand-ink:#0e1424;--soft:#1f2b4d;--hero:#0a1022;--danger:#ff7b6b;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;min-height:100vh}
+.top{background:var(--hero);color:#fff;padding:16px 20px 92px}
+.in{max-width:1040px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.logo i{width:32px;height:32px;border-radius:8px;background:#fff;color:#0f1c3f;display:grid;place-items:center;font-style:normal;font-size:.95rem}
+.tb{display:flex;gap:8px}
+.tbtn{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;font-size:.88rem;font-weight:700}
+.card{max-width:760px;margin:-68px auto 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;width:calc(100% - 32px)}
+.card.wide{max-width:1040px}
+h1{margin:0 0 4px;font-size:1.55rem;letter-spacing:-.01em}
+.sub{margin:0 0 8px;color:var(--muted)}
+.steps{display:flex;gap:8px;margin-bottom:20px}
+.steps div{flex:1;text-align:center;padding:8px 4px;border-radius:8px;font-size:.84rem;font-weight:700;background:var(--soft);color:var(--muted)}
+.steps div.on{background:var(--brand);color:var(--brand-ink)}
+.steps div.past{color:var(--ink)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}
+.full{grid-column:1/-1}
+@media(max-width:600px){.form{grid-template-columns:1fr}.card{padding:20px}}
+label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin:14px 0 4px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.hint{font-size:.78rem;color:var(--muted);margin-top:3px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.photo{display:flex;align-items:center;gap:16px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.photo img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid var(--soft);background:var(--soft)}
+.btn{border:0;border-radius:10px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--brand);color:var(--brand-ink);width:100%;margin-top:8px}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.auto{width:auto;margin:0}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--danger);font-size:.86rem;min-height:1.3em;margin-top:8px}
+.msg{font-size:.86rem;color:var(--muted);margin-top:10px;text-align:center}
+.pv{text-align:center}
+.pv img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid var(--soft);margin:8px 0}
+.pv h2{margin:4px 0 0}
+.sum{list-style:none;padding:0;margin:18px 0;text-align:left;border:1px solid var(--line);border-radius:12px}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.sum li:last-child{border-bottom:0}.sum span{color:var(--muted)}.sum b{word-break:break-all;text-align:right}
+.tick{width:46px;height:46px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:0 auto 8px;font-size:1.3rem}
+.hide{display:none}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:14px 0}
+.bar input{max-width:300px}
+.cnt{font-weight:800;font-size:1.05rem}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:900px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--soft);font-size:.8rem}
+tr:last-child td{border-bottom:0}
+td img{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.1rem}.x:hover{color:var(--danger)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo"><i>SJ</i>Student Job Portal</div>
+  <div class="tb"><button class="tbtn" id="navAdmin">Admin</button><button class="tbtn" id="theme">Dark mode</button></div>
+</div></header>
+
+<main class="card" id="box">
+  <div class="steps" id="steps"><div id="s1">1 Details</div><div id="s2">2 Preview</div><div id="s3">3 Download</div></div>
+
+  <section id="vForm">
+    <h1>Student registration</h1>
+    <p class="sub">Enter your details. You can review them on the next page.</p>
+    <div class="form">
+      <div class="full photo"><img id="prev" alt="Photo preview"><div><input type="file" id="file" accept="image/*" aria-label="Upload photo"><div class="hint">Square photos look best.</div></div></div>
+      <div class="full"><label for="name">Full name</label><input id="name" placeholder="e.g. Priya Raman" autocomplete="off"></div>
+      <div><label for="reg">Registration number</label><input id="reg" inputmode="numeric" maxlength="6" placeholder="e.g. 124548"><div class="hint">6 digits</div></div>
+      <div><label for="phone">Phone number</label><input id="phone" inputmode="numeric" maxlength="10" placeholder="10 digits"><div class="hint">Digits only</div></div>
+      <div class="full"><label for="email">Email</label><input id="email" type="email" placeholder="yourname@gmail.com" autocomplete="off"><div class="hint">Only @gmail.com addresses are accepted</div></div>
+      <div><label for="gender">Gender</label><select id="gender"><option>Female</option><option>Male</option><option>Other</option></select></div>
+      <div><label for="age">Age</label><input id="age" type="number" min="18" max="65" placeholder="18–65"></div>
+      <div><label for="degree">Degree</label><select id="degree"><option>BCA</option><option>MCA</option><option>BSc CS</option><option>MSc CS</option></select></div>
+      <div><label for="role">Job role</label><select id="role"><option>Developer</option><option>Analyst</option><option>Tester</option><option>Architect</option></select></div>
+      <div class="full"><label for="company">Preferred company</label><select id="company"><option>TCS</option><option>Infosys</option><option>Zoho</option><option>Microsoft</option></select></div>
+      <div class="full err" id="err" role="alert"></div>
+      <div class="full"><button class="btn" id="toPrev">Continue to preview</button></div>
+    </div>
+  </section>
+
+  <section id="vPrev" class="pv hide">
+    <h1>Preview your details</h1>
+    <p class="sub">Check everything. Download opens after you confirm.</p>
+    <img id="pImg" alt="Your photo"><h2 id="pName"></h2>
+    <ul class="sum" id="pList"></ul>
+    <div class="err" id="err2" role="alert"></div>
+    <div class="btns"><button class="btn ghost" id="edit">Edit details</button><button class="btn" id="confirm">Confirm and submit</button></div>
+  </section>
+
+  <section id="vDone" class="pv hide">
+    <div class="tick">✓</div>
+    <h1>Registration complete</h1>
+    <p class="sub">Download your registration slip as a PDF.</p>
+    <img id="dImg" alt="Your photo"><h2 id="dName"></h2>
+    <ul class="sum" id="dList"></ul>
+    <div class="btns"><button class="btn" id="dl">Download slip (PDF)</button><button class="btn ghost" id="again">Register another student</button></div>
+    <div class="msg" id="dMsg"></div>
+  </section>
+
+  <section id="vLogin" class="hide" style="max-width:380px;margin:0 auto">
+    <h1>Admin login</h1>
+    <p class="sub">Sign in to view registrations.</p>
+    <label for="au">Username</label><input id="au" autocomplete="off">
+    <label for="ap">Password</label><input id="ap" type="password" autocomplete="off">
+    <div class="err" id="err3" role="alert"></div>
+    <button class="btn" id="login">Sign in</button>
+    <button class="btn ghost" id="back1">Back to registration</button>
+  </section>
+
+  <section id="vAdmin" class="hide">
+    <div class="bar"><div><h1>Admin dashboard</h1><div class="sub" id="aSub"></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn auto" id="csv">Download CSV</button><button class="btn ghost auto" id="refresh">Refresh</button><button class="btn ghost auto" id="logout">Sign out</button></div></div>
+    <div class="bar"><span class="cnt" id="aCnt"></span><input id="aq" type="search" placeholder="Search name, number, email" aria-label="Search registrations"></div>
+    <div class="tw"><table><thead><tr><th>Photo</th><th>Reg no.</th><th>Name</th><th>Email</th><th>Phone</th><th>Gender</th><th>Age</th><th>Degree</th><th>Job role</th><th>Company</th><th>Submitted</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="msg" id="aMsg"></div>
+  </section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COLORS=[["#1f4fd8","#6c93ff"],["#0f766e","#5eead4"],["#b45309","#fcd34d"],["#9d174d","#f9a8d4"],["#5b21b6","#c4b5fd"]];
+const initials=n=>n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?";
+function avatar(name){
+  let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))%COLORS.length;const [a,b]=COLORS[h];
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="120" height="120" fill="url(#g)"/><circle cx="60" cy="46" r="20" fill="#fff" fill-opacity=".9"/><path d="M20 120c4-28 22-42 40-42s36 14 40 42z" fill="#fff" fill-opacity=".9"/><text x="60" y="106" font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="${a}">${esc(initials(name))}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+const VIEWS=["vForm","vPrev","vDone","vLogin","vAdmin"];
+function show(v){
+  VIEWS.forEach(x=>$(x).classList.toggle("hide",x!==v));
+  const st=["vForm","vPrev","vDone"].indexOf(v);
+  $("steps").classList.toggle("hide",st<0);
+  ["s1","s2","s3"].forEach((id,i)=>{$(id).className=i===st?"on":(i<st?"past":"")});
+  $("box").classList.toggle("wide",v==="vAdmin");
+  window.scrollTo(0,0);
+}
+
+/* ---------- storage: Google Sheet through Apps Script ---------- */
+const SCRIPT_URL="PASTE_YOUR_WEB_APP_URL_HERE"; /* see README.md, step 3 */
+const LIVE=SCRIPT_URL.startsWith("https://");
+let cur=null,photo=null,adminU="",adminP="",cache=[];
+const LK="sjp-regs";
+function localRows(){try{const a=JSON.parse(localStorage.getItem(LK)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function localSave(a){try{localStorage.setItem(LK,JSON.stringify(a))}catch(e){}}
+async function api(p){const r=await fetch(SCRIPT_URL+"https://script.google.com/macros/s/AKfycbwG3ejvELJ3fB_wy2IEn6eJW1imDMlGfiwTZ8tTqfB_8gDhVw2jw8w2f3D3VZqSlDpH/exec"+new URLSearchParams(p));return r.json()}
+function post(o){return fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function exists(reg){
+  if(!LIVE)return localRows().some(r=>r.reg===reg);
+  try{return !!(await api({action:"exists",reg})).exists}catch(e){return false}
+}
+async function saveRec(r){
+  if(!LIVE){const a=localRows();a.unshift(r);localSave(a);return "device"}
+  await post({action:"add",record:r});
+  for(let i=0;i<5;i++){await wait(1200);if(await exists(r.reg))return "sheet"}
+  throw new Error("not confirmed");
+}
+function saveFile(name,data,type){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
+/* ---------- step 1: details ---------- */
+$("prev").src=avatar("?");
+$("file").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{const im=new Image();im.onload=()=>{
+    const s=160,cv=document.createElement("canvas");cv.width=cv.height=s;const m=Math.min(im.width,im.height);
+    cv.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);
+    photo=cv.toDataURL("image/jpeg",.7);$("prev").src=photo};im.src=rd.result};
+  rd.readAsDataURL(f);
+};
+$("name").oninput=()=>{if(!photo)$("prev").src=avatar($("name").value||"?")};
+["reg","phone"].forEach(id=>$(id).oninput=()=>{$(id).value=$(id).value.replace(/\D/g,"")});
+function validate(){
+  const name=$("name").value.trim(),reg=$("reg").value,phone=$("phone").value,email=$("email").value.trim().toLowerCase(),age=parseInt($("age").value,10);
+  if(name.length<2)return "Enter the full name.";
+  if(!/^\d{6}$/.test(reg))return "Registration number must be exactly 6 digits, for example 124548.";
+  if(!/^[a-z0-9._%+-]+@gmail\.com$/.test(email))return "Email must be a valid @gmail.com address.";
+  if(!/^\d{10}$/.test(phone))return "Phone number must contain exactly 10 digits.";
+  if(!(age>=18&&age<=65))return "Enter an age between 18 and 65.";
+  return "";
+}
+function rowsOf(r){return [["Registration no.",r.reg],["Email",r.email],["Phone",r.phone],["Gender",r.gender],["Age",r.age],["Degree",r.degree],["Job role",r.role],["Preferred company",r.company]]}
+function fill(ul,r){ul.innerHTML=rowsOf(r).map(x=>`<li><span>${x[0]}</span><b>${esc(x[1])}</b></li>`).join("")}
+$("toPrev").onclick=async()=>{
+  const e=validate();if(e){$("err").textContent=e;return}
+  $("err").textContent="";
+  cur={name:$("name").value.trim(),reg:$("reg").value,email:$("email").value.trim().toLowerCase(),phone:$("phone").value,gender:$("gender").value,age:parseInt($("age").value,10),degree:$("degree").value,role:$("role").value,company:$("company").value,photo:photo};
+  $("pImg").src=photo||avatar(cur.name);$("pName").textContent=cur.name;fill($("pList"),cur);$("err2").textContent="";
+  show("vPrev");
+};
+
+/* ---------- step 2: preview ---------- */
+$("edit").onclick=()=>show("vForm");
+$("confirm").onclick=async()=>{
+  if(!cur)return;
+  $("confirm").disabled=true;$("err2").textContent="Saving…";
+  try{
+    if(await exists(cur.reg)){$("err2").textContent="This registration number is already registered.";$("confirm").disabled=false;return}
+    cur.submitted=new Date().toISOString();
+    const where=await saveRec(cur);
+    $("err2").textContent="";
+    $("dMsg").textContent=where==="sheet"?"Your details were saved to the Google Sheet.":"Saved on this device only: the Google Sheet link is not set up yet.";
+    $("dImg").src=cur.photo||avatar(cur.name);$("dName").textContent=cur.name;fill($("dList"),cur);
+    show("vDone");
+  }catch(e){$("err2").textContent="Could not confirm that the record reached the sheet. Check your connection and try again."}
+  $("confirm").disabled=false;
+};
+
+/* ---------- step 3: download ---------- */
+function slipPdf(r){
+  const d=new window.jspdf.jsPDF();
+  d.setFillColor(15,28,63);d.rect(0,0,210,34,"F");d.setTextColor(255);d.setFontSize(20);d.text("Student Job Portal",20,21);
+  d.setTextColor(20,33,61);d.setFontSize(14);d.text("Registration slip",20,50);
+  if(r.photo){d.addImage(r.photo,"JPEG",150,40,40,40)}else{d.setFillColor(31,79,216);d.circle(170,60,20,"F");d.setTextColor(255);d.setFontSize(18);d.text(initials(r.name),170,66,{align:"center"})}
+  d.setTextColor(20,33,61);d.setFontSize(16);d.text(r.name,20,66);
+  let y=92;d.setFontSize(11);
+  rowsOf(r).forEach(x=>{d.setTextColor(93,107,133);d.text(x[0],20,y);d.setTextColor(20,33,61);d.text(String(x[1]),80,y);d.setDrawColor(221,227,238);d.line(20,y+3,190,y+3);y+=11});
+  d.setTextColor(93,107,133);d.setFontSize(9);d.text("Submitted "+new Date(r.submitted).toLocaleString(),20,y+8);
+  return d.output("blob");
+}
+$("dl").onclick=()=>{
+  if(!cur)return;
+  try{
+    if(window.jspdf){saveFile("registration-"+cur.reg+".pdf",slipPdf(cur),"application/pdf")}
+    else saveFile("registration-"+cur.reg+".txt","Student Job Portal - Registration slip\n\nName: "+cur.name+"\n"+rowsOf(cur).map(x=>x[0]+": "+x[1]).join("\n"),"text/plain");
+    $("dMsg").textContent="Slip downloaded.";
+  }catch(e){$("dMsg").textContent="The download failed. Try again."}
+};
+$("again").onclick=()=>{
+  cur=null;photo=null;["name","reg","phone","email","age"].forEach(i=>$(i).value="");$("file").value="";$("prev").src=avatar("?");show("vForm");
+};
+
+/* ---------- admin ---------- */
+let adminOn=false;
+$("navAdmin").onclick=()=>{$("au").value="";$("ap").value="";$("err3").textContent="";show(adminOn?"vAdmin":"vLogin")};
+$("back1").onclick=()=>show("vForm");
+async function loadRows(){
+  $("aMsg").textContent="Loading…";
+  if(!LIVE){cache=localRows();$("aMsg").textContent="";renderRows();return true}
+  try{
+    const r=await api({action:"list",u:adminU,p:adminP});
+    if(!r.ok){$("aMsg").textContent="";return false}
+    cache=r.rows;$("aMsg").textContent="";renderRows();return true;
+  }catch(e){$("aMsg").textContent="The sheet could not be loaded. Check the web app URL and try Refresh.";return true}
+}
+$("login").onclick=async()=>{
+  adminU=$("au").value.trim();adminP=$("ap").value;$("err3").textContent="";
+  let ok;
+  if(LIVE)ok=await loadRows();
+  else{ok=adminU==="admin"&&adminP==="123";if(ok)await loadRows()}
+  if(!ok){$("err3").textContent="Wrong username or password.";return}
+  adminOn=true;$("aSub").textContent=LIVE?"Live data from the Google Sheet.":"Sheet not connected: showing this device only.";$("aq").value="";show("vAdmin");
+};
+$("ap").onkeydown=e=>{if(e.key==="Enter")$("login").click()};
+function renderRows(){
+  const q=$("aq").value.toLowerCase(),list=cache.slice().sort((a,b)=>String(b.submitted).localeCompare(String(a.submitted))),f=list.filter(r=>[r.name,r.reg,r.email].join(" ").toLowerCase().includes(q));
+  $("aCnt").textContent=list.length+" registration"+(list.length===1?"":"s");
+  $("rows").innerHTML=f.length?f.map(r=>`<tr><td><img src="${r.photo&&String(r.photo).startsWith("data:image/jpeg")?esc(r.photo):avatar(r.name||"?")}" alt=""></td><td>${esc(r.reg)}</td><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td>${esc(r.phone)}</td><td>${esc(r.gender)}</td><td>${esc(r.age)}</td><td>${esc(r.degree)}</td><td>${esc(r.role)}</td><td>${esc(r.company)}</td><td>${r.submitted?esc(new Date(r.submitted).toLocaleString()):""}</td><td><button class="x" data-r="${esc(r.reg)}" aria-label="Delete ${esc(r.name)}">×</button></td></tr>`).join(""):`<tr><td colspan="12" style="text-align:center;color:var(--muted);padding:28px">No registrations to show.</td></tr>`;
+}
+$("aq").oninput=renderRows;
+$("refresh").onclick=loadRows;
+$("logout").onclick=()=>{adminOn=false;adminU=adminP="";cache=[];show("vForm")};
+$("rows").onclick=async e=>{
+  const b=e.target.closest(".x");if(!b)return;const reg=b.dataset.r;
+  if(!confirm("Delete registration "+reg+"?"))return;
+  if(LIVE){await post({action:"delete",u:adminU,p:adminP,reg});await wait(1500)}
+  else localSave(localRows().filter(r=>r.reg!==reg));
+  await loadRows();
+};
+const cell=v=>{let s=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+$("csv").onclick=()=>{
+  if(!cache.length){$("aMsg").textContent="There is nothing to download yet.";return}
+  const head=["Registration number","Name","Email","Phone","Gender","Age","Degree","Job role","Company","Submitted"];
+  const lines=[head.map(cell).join(",")].concat(cache.map(r=>[r.reg,r.name,r.email,r.phone,r.gender,r.age,r.degree,r.role,r.company,r.submitted].map(cell).join(",")));
+  saveFile("student-registrations.csv","\uFEFF"+lines.join("\r\n"),"text/csv;charset=utf-8");
+  $("aMsg").textContent="CSV downloaded.";
+};
+
+$("theme").onclick=()=>{
+  const d=document.documentElement,dark=getComputedStyle(d).colorScheme==="dark";
+  d.dataset.theme=dark?"light":"dark";$("theme").textContent=dark?"Dark mode":"Light mode";
+};
+show("vForm");
+</script>
+</body>
+</html>
