@@ -73,7 +73,7 @@ td img{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:
 
   <section id="vForm">
     <h1>Student registration</h1>
-    <p class="sub">Enter your details. You can review them on the next page.</p>
+    <p class="sub">Enter your details. Press Submit at the end to review your details before saving.</p>
     <div class="form">
       <div class="full photo"><img id="prev" alt="Photo preview"><div><input type="file" id="file" accept="image/*" aria-label="Upload photo"><div class="hint">Square photos look best.</div></div></div>
       <div class="full"><label for="name">Full name</label><input id="name" placeholder="e.g. Priya Raman" autocomplete="off"></div>
@@ -86,7 +86,7 @@ td img{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:
       <div><label for="role">Job role</label><select id="role"><option>Developer</option><option>Analyst</option><option>Tester</option><option>Architect</option></select></div>
       <div class="full"><label for="company">Preferred company</label><select id="company"><option>TCS</option><option>Infosys</option><option>Zoho</option><option>Microsoft</option></select></div>
       <div class="full err" id="err" role="alert"></div>
-      <div class="full"><button class="btn" id="toPrev">Continue to preview</button></div>
+      <div class="full"><button class="btn" id="toPrev">Submit</button></div>
     </div>
   </section>
 
@@ -96,7 +96,7 @@ td img{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:
     <img id="pImg" alt="Your photo"><h2 id="pName"></h2>
     <ul class="sum" id="pList"></ul>
     <div class="err" id="err2" role="alert"></div>
-    <div class="btns"><button class="btn ghost" id="edit">Edit details</button><button class="btn" id="confirm">Confirm and submit</button></div>
+    <div class="btns"><button class="btn ghost" id="edit">Edit details</button><button class="btn" id="confirm">Confirm and save</button></div>
   </section>
 
   <section id="vDone" class="pv hide">
@@ -149,13 +149,13 @@ function show(v){
 }
 
 /* ---------- storage: Google Sheet through Apps Script ---------- */
-const SCRIPT_URL="PASTE_YOUR_WEB_APP_URL_HERE"; /* see README.md, step 3 */
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyl2FE-XgFU6EETv_YqFoudfdyzP5K2qlIOwGDjKF_Bi0Y4mUegn8KUx6SJW9w1kXjZ/exec"; /* see README.md, step 3 */
 const LIVE=SCRIPT_URL.startsWith("https://");
 let cur=null,photo=null,adminU="",adminP="",cache=[];
 const LK="sjp-regs";
 function localRows(){try{const a=JSON.parse(localStorage.getItem(LK)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function localSave(a){try{localStorage.setItem(LK,JSON.stringify(a))}catch(e){}}
-async function api(p){const r=await fetch(SCRIPT_URL+"https://script.google.com/macros/s/AKfycbwG3ejvELJ3fB_wy2IEn6eJW1imDMlGfiwTZ8tTqfB_8gDhVw2jw8w2f3D3VZqSlDpH/exec"+new URLSearchParams(p));return r.json()}
+async function api(p){const r=await fetch(SCRIPT_URL+"?"+new URLSearchParams(p));return r.json()}
 function post(o){return fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)})}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function exists(reg){
